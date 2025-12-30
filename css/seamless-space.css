@@ -1,0 +1,200 @@
+/* ============================================
+   SEAMLESS SPACE TRANSITION FIX - CINEMATIC VERSION
+   ============================================ */
+
+/* ============================================
+   1. GLOBAL FIXED SPACE BACKGROUND
+   ============================================ */
+
+html {
+    scroll-behavior: auto; /* Managed by Lenis */
+}
+
+body {
+    position: relative;
+    background: #000000;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   2. REMOVE SECTION BACKGROUNDS & BORDERS
+   ============================================ */
+
+.planet-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    background: transparent !important;
+}
+
+.planet-section::after {
+    display: none !important;
+}
+
+/* ============================================
+   3. DEEP ATMOSPHERIC EDGE DISSOLVE (300px+)
+   ============================================ */
+
+/* 
+   Luxury Refinement:
+   - 300px fade height
+   - Non-linear "Slow -> Fast" falloff using multiple stops
+   - Eliminates density jumps on large screens
+*/
+
+.planet-section {
+    /* 
+       Masking logic:
+       0-300px: Deep atmospheric fade
+       300px-calc(100%-300px): Solid
+       calc(100%-300px)-100%: Deep atmospheric fade
+    */
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.05) 40px,
+        rgba(0, 0, 0, 0.15) 100px,
+        rgba(0, 0, 0, 0.4) 180px,
+        rgba(0, 0, 0, 0.8) 260px,
+        black 320px,
+        black calc(100% - 320px),
+        rgba(0, 0, 0, 0.8) calc(100% - 260px),
+        rgba(0, 0, 0, 0.4) calc(100% - 180px),
+        rgba(0, 0, 0, 0.15) calc(100% - 100px),
+        rgba(0, 0, 0, 0.05) calc(100% - 40px),
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.05) 40px,
+        rgba(0, 0, 0, 0.15) 100px,
+        rgba(0, 0, 0, 0.4) 180px,
+        rgba(0, 0, 0, 0.8) 260px,
+        black 320px,
+        black calc(100% - 320px),
+        rgba(0, 0, 0, 0.8) calc(100% - 260px),
+        rgba(0, 0, 0, 0.4) calc(100% - 180px),
+        rgba(0, 0, 0, 0.15) calc(100% - 100px),
+        rgba(0, 0, 0, 0.05) calc(100% - 40px),
+        transparent 100%
+    );
+}
+
+/* Hero Section (Fade Bottom Only) */
+.hero-section {
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        black calc(100% - 320px),
+        rgba(0, 0, 0, 0.8) calc(100% - 260px),
+        rgba(0, 0, 0, 0.4) calc(100% - 180px),
+        transparent 100%
+    ) !important;
+    mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        black calc(100% - 320px),
+        rgba(0, 0, 0, 0.8) calc(100% - 260px),
+        rgba(0, 0, 0, 0.4) calc(100% - 180px),
+        transparent 100%
+    ) !important;
+}
+
+/* End Section (Fade Top Only) */
+.end-section {
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.4) 180px,
+        rgba(0, 0, 0, 0.8) 260px,
+        black 320px,
+        black 100%
+    ) !important;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.4) 180px,
+        rgba(0, 0, 0, 0.8) 260px,
+        black 320px,
+        black 100%
+    ) !important;
+}
+
+/* ============================================
+   4. PLANET IMAGE - CLEAN, NO OVERLAY
+   ============================================ */
+
+.planet-img {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+/* ============================================
+   5. UI STABILITY & ANCHORING
+   ============================================ */
+
+.planet-details, .stat-item, .planet-name {
+    /* Ensure UI elements are sharp and stable */
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* ============================================
+   6. NEBULA BRIDGE - Visual bridge between sections
+   ============================================ */
+
+.nebula-bridge {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 80vh; /* Increased height for better overlap */
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.3;
+    mix-blend-mode: screen;
+    filter: blur(100px);
+}
+
+/* Alternate nebula colors for variation */
+.nebula-bridge:nth-child(odd) {
+    background: radial-gradient(circle at 70% 50%, rgba(74, 144, 184, 0.12), transparent 75%);
+}
+
+.nebula-bridge:nth-child(even) {
+    background: radial-gradient(circle at 30% 50%, rgba(200, 90, 58, 0.12), transparent 75%);
+}
+
+/* ============================================
+   7. MOBILE OPTIMIZATION (SEAMLESS)
+   ============================================ */
+
+@media (max-width: 767px) {
+    .planet-section {
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgba(0, 0, 0, 0.3) 100px,
+            black 200px,
+            black calc(100% - 200px),
+            rgba(0, 0, 0, 0.3) calc(100% - 100px),
+            transparent 100%
+        );
+        mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgba(0, 0, 0, 0.3) 100px,
+            black 200px,
+            black calc(100% - 200px),
+            rgba(0, 0, 0, 0.3) calc(100% - 100px),
+            transparent 100%
+        );
+    }
+}

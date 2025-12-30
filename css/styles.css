@@ -1,0 +1,671 @@
+/* ============================================
+   PRODUCTION-READY SOLAR SYSTEM WEBSITE
+   Mobile-first, accessible, scalable
+   ============================================ */
+
+/* ============================================
+   CSS CUSTOM PROPERTIES - Design System
+   ============================================ */
+:root {
+    /* Typography Scale */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+    
+    /* Fluid Typography - scales with viewport */
+    --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+    --text-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+    --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --text-lg: clamp(1.125rem, 1rem + 0.625vw, 1.5rem);
+    --text-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+    --text-2xl: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+    --text-3xl: clamp(3rem, 2rem + 5vw, 7rem);
+    
+    /* Spacing Scale */
+    --space-xs: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
+    --space-sm: clamp(0.75rem, 0.7rem + 0.25vw, 1rem);
+    --space-md: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
+    --space-lg: clamp(1.5rem, 1.2rem + 1.5vw, 3rem);
+    --space-xl: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+    --space-2xl: clamp(3rem, 2rem + 5vw, 6rem);
+    
+    /* Colors - Base */
+    --color-bg: #000000;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #a0a0a0;
+    --color-text-tertiary: #606060;
+    --color-accent: #ffffff;
+    
+    /* Layout */
+    --container-max: 1400px;
+    --content-max: 65ch;
+    --grid-gap: var(--space-lg);
+    
+    /* Transitions */
+    --transition-fast: 200ms ease;
+    --transition-base: 350ms ease;
+    --transition-slow: 500ms ease;
+    
+    /* Z-index layers */
+    --z-base: 1;
+    --z-nav: 100;
+    --z-progress: 200;
+    --z-skip: 300;
+}
+
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    background: var(--color-bg);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
+}
+
+/* Fix for text shaking during smooth scroll */
+h1, h2, h3, h4, p, span, a, .planet-title, .planet-description {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    will-change: transform, opacity;
+}
+
+/* Global Fast Render Optimization */
+.planet-container, .hero-content, .planet-section {
+    will-change: transform;
+    contain: content;
+}
+
+/* ============================================
+   ACCESSIBILITY - Skip Link
+   ============================================ */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    z-index: var(--z-skip);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-text-primary);
+    color: var(--color-bg);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ============================================
+   NAVIGATION BAR
+   ============================================ */
+.nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-nav);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md) var(--space-lg);
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.nav-logo {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--color-text-primary);
+}
+
+.nav-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.nav-menu-toggle:hover,
+.nav-menu-toggle:focus {
+    border-color: rgba(255, 255, 255, 0.5);
+    outline: none;
+}
+
+.nav-menu-icon {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--color-text-primary);
+    position: relative;
+}
+
+.nav-menu-icon::before,
+.nav-menu-icon::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--color-text-primary);
+    left: 0;
+    transition: transform var(--transition-fast);
+}
+
+.nav-menu-icon::before {
+    top: -6px;
+}
+
+.nav-menu-icon::after {
+    bottom: -6px;
+}
+
+.nav-menu-toggle[aria-expanded="true"] .nav-menu-icon {
+    background: transparent;
+}
+
+.nav-menu-toggle[aria-expanded="true"] .nav-menu-icon::before {
+    transform: rotate(45deg) translateY(6px);
+}
+
+.nav-menu-toggle[aria-expanded="true"] .nav-menu-icon::after {
+    transform: rotate(-45deg) translateY(-6px);
+}
+
+/* ============================================
+   PLANET NAVIGATION
+   ============================================ */
+.planet-nav {
+    position: fixed;
+    top: 80px;
+    right: var(--space-lg);
+    z-index: var(--z-nav);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity var(--transition-base), 
+                visibility var(--transition-base),
+                transform var(--transition-base);
+}
+
+.planet-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.planet-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    padding: var(--space-md);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.planet-nav-item {
+    display: block;
+}
+
+.planet-nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    transition: color var(--transition-fast);
+    border-radius: 2px;
+}
+
+.planet-nav-link:hover,
+.planet-nav-link:focus {
+    color: var(--color-text-primary);
+    background: rgba(255, 255, 255, 0.05);
+    outline: none;
+}
+
+.planet-nav-link.is-active {
+    color: var(--color-text-primary);
+    font-weight: 600;
+}
+
+.planet-nav-number {
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    opacity: 0.5;
+}
+
+/* ============================================
+   SCROLL PROGRESS
+   ============================================ */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: var(--z-progress);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.scroll-progress-bar {
+    height: 100%;
+    background: var(--color-text-primary);
+    width: 0%;
+    transition: width 100ms linear;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl) var(--space-lg);
+    position: relative;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 800px;
+}
+
+.hero-label {
+    font-size: var(--text-xs);
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-md);
+    text-transform: uppercase;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 0.95;
+    margin-bottom: var(--space-lg);
+}
+
+.hero-title-line {
+    display: block;
+}
+
+.hero-subtitle {
+    font-size: var(--text-base);
+    font-weight: 300;
+    color: var(--color-text-secondary);
+}
+
+/* ============================================
+   PLANET SECTIONS - Grid + Flexbox Hybrid
+   ============================================ */
+.planet-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: var(--space-2xl) var(--space-lg);
+    position: relative;
+}
+
+/* Dynamic theme colors applied via inline styles */
+.planet-section[data-theme] {
+    background: var(--section-bg);
+    color: var(--section-text-primary);
+}
+
+.planet-layout {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--grid-gap);
+    align-items: center;
+}
+
+/* Desktop: two-column layout */
+@media (min-width: 1200px) {
+    .planet-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    /* Alternate image/text order */
+    .planet-section:nth-child(even) .planet-image-container {
+        order: 2;
+    }
+    
+    .planet-section:nth-child(even) .planet-details {
+        order: 1;
+    }
+}
+
+/* ============================================
+   PLANET IMAGE CONTAINER
+   ============================================ */
+.planet-image-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+}
+
+.planet-img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.2));
+}
+
+/* Lazy loading placeholder */
+.planet-img[loading="lazy"] {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.orbit-line {
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    max-width: 550px;
+    max-height: 550px;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ============================================
+   PLANET DETAILS
+   ============================================ */
+.planet-details {
+    padding: var(--space-md);
+}
+
+.planet-number {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.1);
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.5);
+    text-stroke: 2px rgba(255, 255, 255, 0.5);
+    margin-bottom: var(--space-sm);
+}
+
+.planet-label {
+    font-size: var(--text-xs);
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--section-text-secondary, var(--color-text-tertiary));
+    margin-bottom: var(--space-xs);
+    text-transform: uppercase;
+}
+
+.planet-title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: var(--space-xs);
+}
+
+.planet-subtitle {
+    font-size: var(--text-sm);
+    font-weight: 300;
+    color: var(--section-text-secondary, var(--color-text-secondary));
+    margin-bottom: var(--space-lg);
+}
+
+/* ============================================
+   PLANET STATS - Responsive Grid
+   ============================================ */
+.planet-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: var(--space-md);
+    padding: var(--space-lg) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: var(--space-lg);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-unit {
+    font-size: var(--text-xs);
+    font-weight: 400;
+    color: var(--section-text-secondary, var(--color-text-secondary));
+}
+
+.stat-label {
+    font-size: var(--text-xs);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--section-text-secondary, var(--color-text-tertiary));
+    text-transform: uppercase;
+}
+
+/* ============================================
+   PLANET DESCRIPTION
+   ============================================ */
+.planet-description {
+    font-size: var(--text-base);
+    font-weight: 400;
+    line-height: 1.7;
+    max-width: var(--content-max);
+    color: var(--section-text-secondary, var(--color-text-secondary));
+}
+
+/* ============================================
+   END SECTION
+   ============================================ */
+.end-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2xl) var(--space-lg);
+}
+
+.end-content {
+    text-align: center;
+    max-width: 600px;
+}
+
+.end-label {
+    font-size: var(--text-xs);
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-md);
+    text-transform: uppercase;
+}
+
+.end-title {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 0.95;
+    margin-bottom: var(--space-lg);
+}
+
+.end-title-line {
+    display: block;
+}
+
+.end-text {
+    font-size: var(--text-base);
+    font-weight: 300;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xl);
+}
+
+.end-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all var(--transition-base);
+}
+
+.end-cta:hover,
+.end-cta:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.end-cta svg {
+    transition: transform var(--transition-base);
+}
+
+.end-cta:hover svg {
+    transform: translateY(-3px);
+}
+
+/* ============================================
+   FOCUS STYLES - Accessibility
+   ============================================ */
+:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 4px;
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Tablet: 768px - 1199px */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .planet-layout {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+    }
+    
+    .planet-img {
+        max-width: 400px;
+    }
+    
+    .orbit-line {
+        max-width: 440px;
+        max-height: 440px;
+    }
+}
+
+/* Mobile: ≤767px */
+@media (max-width: 767px) {
+    .nav-bar {
+        padding: var(--space-sm) var(--space-md);
+    }
+    
+    .planet-nav {
+        right: var(--space-md);
+        top: 70px;
+    }
+    
+    .planet-section {
+        padding: var(--space-xl) var(--space-md);
+    }
+    
+    .planet-img {
+        max-width: 280px;
+    }
+    
+    .orbit-line {
+        max-width: 308px;
+        max-height: 308px;
+    }
+    
+    .planet-stats {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+    }
+    
+    .stat-item {
+        flex-direction: row;
+        align-items: baseline;
+        gap: var(--space-xs);
+    }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+    .nav-bar,
+    .planet-nav,
+    .scroll-progress,
+    .skip-link,
+    .orbit-line {
+        display: none;
+    }
+    
+    .planet-section {
+        page-break-inside: avoid;
+    }
+}

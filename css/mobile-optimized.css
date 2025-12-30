@@ -1,0 +1,407 @@
+/* ============================================
+   MOBILE OPTIMIZATION - PC Jaisa Smooth
+   ============================================ */
+
+/* ============================================
+   1. MOBILE-FIRST RESPONSIVE BASE
+   ============================================ */
+
+@media (max-width: 767px) {
+    
+    /* Smooth scrolling on mobile */
+    html {
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    body {
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+    }
+    
+    /* ============================================
+       2. HERO SECTION - Mobile Optimized
+       ============================================ */
+    
+    .hero-section {
+        min-height: 100vh;
+        padding: 4rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .hero-content {
+        text-align: center;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .hero-title {
+        font-size: clamp(2.5rem, 12vw, 4rem) !important;
+        line-height: 1 !important;
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .hero-description {
+        font-size: 0.9rem !important;
+        line-height: 1.6 !important;
+        padding: 0 1rem;
+    }
+    
+    /* ============================================
+       3. PLANET SECTIONS - Mobile Layout
+       ============================================ */
+    
+    .planet-section {
+        min-height: 100vh;
+        padding: 3rem 0 !important;
+        display: flex;
+        align-items: center;
+    }
+    
+    .planet-layout {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto auto !important;
+        gap: 2rem !important;
+        padding: 0 1.5rem !important;
+        height: auto !important;
+        min-height: auto !important;
+    }
+    
+    /* Reset direction for mobile */
+    .planet-section:nth-child(even) .planet-layout {
+        direction: ltr !important;
+    }
+    
+    /* ============================================
+       4. PLANET IMAGE - Mobile Size
+       ============================================ */
+    
+    .planet-image-container {
+        padding: 1rem !important;
+        height: auto !important;
+        order: 1;
+    }
+    
+    .planet-img {
+        max-width: 300px !important;
+        width: 90% !important;
+        margin: 0 auto;
+        display: block;
+    }
+    
+    /* ============================================
+       5. PLANET DETAILS - Mobile Typography
+       ============================================ */
+    
+    .planet-details {
+        text-align: center !important;
+        padding: 1.5rem !important;
+        max-width: 100% !important;
+        order: 2;
+    }
+    
+    .planet-number {
+        font-size: clamp(3rem, 15vw, 4rem) !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .planet-label {
+        font-size: 0.65rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .planet-title {
+        font-size: clamp(2rem, 10vw, 3rem) !important;
+        margin-bottom: 0.75rem !important;
+        line-height: 1.1 !important;
+    }
+    
+    .planet-subtitle {
+        font-size: 0.75rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    
+    /* ============================================
+       6. STATS - Mobile Grid
+       ============================================ */
+    
+    .planet-stats {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1rem !important;
+        padding: 1.5rem 0 !important;
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .stat-item {
+        padding: 1rem 0.75rem !important;
+        text-align: center;
+    }
+    
+    .stat-value {
+        font-size: clamp(1.25rem, 5vw, 1.75rem) !important;
+    }
+    
+    .stat-unit {
+        font-size: 0.65rem !important;
+    }
+    
+    .stat-label {
+        font-size: 0.6rem !important;
+    }
+    
+    /* ============================================
+       7. DESCRIPTION - Mobile Readable
+       ============================================ */
+    
+    .planet-description {
+        font-size: 0.95rem !important;
+        line-height: 1.7 !important;
+        margin-left: 0 !important;
+        text-align: center !important;
+        max-width: 100% !important;
+    }
+    
+    /* ============================================
+       8. NAVIGATION - Mobile Menu
+       ============================================ */
+    
+    .nav-bar {
+        padding: 1rem 1.5rem !important;
+    }
+    
+    .nav-logo {
+        font-size: 0.85rem !important;
+    }
+    
+    .nav-menu-toggle {
+        width: 36px !important;
+        height: 36px !important;
+    }
+    
+    .planet-nav {
+        top: 60px !important;
+        right: 1rem !important;
+        left: 1rem !important;
+        width: auto !important;
+    }
+    
+    .planet-nav-list {
+        padding: 1rem !important;
+    }
+    
+    .planet-nav-link {
+        padding: 0.75rem 1rem !important;
+        font-size: 0.85rem !important;
+    }
+    
+    /* ============================================
+       9. END SECTION - Mobile
+       ============================================ */
+    
+    .end-section {
+        min-height: 100vh;
+        padding: 4rem 1.5rem !important;
+    }
+    
+    .end-content {
+        text-align: center;
+        width: 100%;
+    }
+    
+    .end-title {
+        font-size: clamp(2rem, 10vw, 3rem) !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .end-text {
+        font-size: 0.95rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .end-credit {
+        font-size: 0.75rem !important;
+        padding: 0.5rem 1rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .end-cta {
+        padding: 0.85rem 1.5rem !important;
+        font-size: 0.9rem !important;
+    }
+    
+    /* ============================================
+       10. MODAL - Mobile Optimized
+       ============================================ */
+    
+    .modal-content {
+        padding: 1rem !important;
+    }
+    
+    .modal-close {
+        top: 1rem !important;
+        right: 1rem !important;
+        width: 40px !important;
+        height: 40px !important;
+    }
+    
+    .modal-body {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+        padding: 1.5rem !important;
+        max-height: 80vh !important;
+        overflow-y: auto !important;
+    }
+    
+    .modal-planet-img {
+        max-width: 250px !important;
+    }
+    
+    .modal-title {
+        font-size: 2rem !important;
+    }
+    
+    .modal-stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* ============================================
+       11. PERFORMANCE - Mobile Specific
+       ============================================ */
+    
+    /* Disable expensive effects on mobile */
+    .stat-item:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    
+    .planet-img:hover {
+        transform: none !important;
+        filter: drop-shadow(0 0 60px rgba(255, 255, 255, 0.3)) !important;
+    }
+    
+    /* Reduce animation complexity */
+    * {
+        animation-duration: 0.4s !important;
+    }
+    
+    /* Optimize rendering */
+    .planet-img {
+        will-change: auto !important;
+    }
+    
+    /* ============================================
+       12. TOUCH OPTIMIZATION
+       ============================================ */
+    
+    /* Larger touch targets */
+    .planet-img,
+    .end-cta,
+    .nav-menu-toggle,
+    .planet-nav-link {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Prevent text selection on tap */
+    .planet-title,
+    .planet-number,
+    .stat-value {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* ============================================
+       13. SCROLL INDICATOR - Mobile
+       ============================================ */
+    
+    .scroll-indicator {
+        bottom: 2rem !important;
+        font-size: 0.75rem !important;
+    }
+    
+    /* ============================================
+       14. CONTRAST FIX - Mobile Venus/Earth
+       ============================================ */
+    
+    .planet-section[data-planet="venus"] .planet-details,
+    .planet-section[data-planet="earth"] .planet-details {
+        background: rgba(0, 0, 0, 0.85) !important;
+        padding: 2rem 1.5rem !important;
+        border-radius: 16px !important;
+    }
+    
+    /* ============================================
+       15. LANDSCAPE MODE
+       ============================================ */
+    
+    @media (orientation: landscape) and (max-height: 500px) {
+        .planet-section {
+            min-height: auto !important;
+            padding: 2rem 0 !important;
+        }
+        
+        .planet-img {
+            max-width: 200px !important;
+        }
+        
+        .planet-layout {
+            gap: 1rem !important;
+        }
+    }
+}
+
+/* ============================================
+   16. TABLET OPTIMIZATION (768px - 1023px)
+   ============================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .planet-layout {
+        grid-template-columns: 1fr !important;
+        padding: 0 3rem !important;
+        gap: 2.5rem !important;
+    }
+    
+    .planet-img {
+        max-width: 400px !important;
+    }
+    
+    .planet-details {
+        text-align: center !important;
+        max-width: 600px !important;
+        margin: 0 auto !important;
+    }
+    
+    .planet-stats {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+    
+    .planet-description {
+        text-align: center !important;
+        margin-left: 0 !important;
+    }
+}
+
+/* ============================================
+   SUCCESS CRITERIA
+   ============================================ */
+
+/*
+✅ Mobile-first responsive design
+✅ Touch-optimized interactions
+✅ Smooth scrolling on mobile
+✅ Proper text sizing
+✅ Readable on small screens
+✅ Performance optimized
+✅ Landscape mode support
+✅ Tablet optimization
+✅ No horizontal scroll
+✅ PC jaisa smooth experience
+*/

@@ -1,0 +1,282 @@
+/* ============================================
+   CINEMATIC PLANET PRESENTATION - PRODUCTION READY
+   Proper layout, no cropping issues, galaxy background
+   ============================================ */
+
+/* ============================================
+   PLANET SECTIONS - FULL VIEWPORT LAYOUT
+   ============================================ */
+.planet-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    background: #000000;
+}
+
+/* Galaxy background - visible and subtle */
+.planet-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1920&q=90');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.planet-layout {
+    width: 100%;
+    max-width: 1400px;
+    height: 100vh;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 0 4rem;
+}
+
+/* ============================================
+   PLANET IMAGE - PROPER SIZING, NO CROP
+   ============================================ */
+.planet-image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* Planet image - full visible, no cropping */
+.planet-img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 60px rgba(255, 255, 255, 0.3));
+    will-change: transform;
+}
+
+/* Subtle rotation - ultra slow */
+@media (prefers-reduced-motion: no-preference) {
+    .planet-img {
+        animation: planetRotate 120s linear infinite;
+    }
+}
+
+@keyframes planetRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Remove orbit line */
+.orbit-line {
+    display: none;
+}
+
+/* ============================================
+   TEXT LAYOUT - NO CROPPING
+   ============================================ */
+.planet-details {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+}
+
+/* Alternate text alignment */
+.planet-section:nth-child(even) .planet-layout {
+    direction: rtl;
+}
+
+.planet-section:nth-child(even) .planet-details {
+    direction: ltr;
+    text-align: left;
+}
+
+.planet-section:nth-child(odd) .planet-details {
+    text-align: right;
+}
+
+.planet-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    font-weight: 700;
+    line-height: 0.9;
+    color: rgba(255, 255, 255, 0.1);
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.planet-label {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.planet-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.planet-subtitle {
+    font-size: 0.875rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+/* ============================================
+   STATS LAYOUT - CLEAN GRID
+   ============================================ */
+.planet-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    margin-bottom: 2rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.stat-unit {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+}
+
+/* ============================================
+   DESCRIPTION
+   ============================================ */
+.planet-description {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 50ch;
+}
+
+.planet-section:nth-child(odd) .planet-description {
+    margin-left: auto;
+}
+
+/* ============================================
+   RESPONSIVE - PROPER STACKING
+   ============================================ */
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .planet-layout {
+        padding: 0 3rem;
+        gap: 1.5rem;
+    }
+    
+    .planet-img {
+        max-width: 450px;
+    }
+    
+    .planet-details {
+        max-width: 500px;
+    }
+}
+
+/* Mobile - Stack vertically, no cropping */
+@media (max-width: 767px) {
+    .planet-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        padding: 2rem 1.5rem;
+        gap: 2rem;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .planet-section:nth-child(even) .planet-layout {
+        direction: ltr;
+    }
+    
+    .planet-image-container {
+        padding: 1rem;
+        height: auto;
+    }
+    
+    .planet-img {
+        max-width: 350px;
+    }
+    
+    .planet-details {
+        text-align: left !important;
+        padding: 1rem;
+        max-width: 100%;
+    }
+    
+    .planet-number {
+        font-size: clamp(3rem, 12vw, 5rem);
+    }
+    
+    .planet-title {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+    
+    .planet-description {
+        margin-left: 0 !important;
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .planet-img {
+        animation: none !important;
+    }
+}

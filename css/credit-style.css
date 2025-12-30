@@ -1,0 +1,75 @@
+/* ============================================
+   COOL CREDIT STYLING - Made by Sachin
+   Matches website theme, NO position changes
+   ============================================ */
+
+.end-credit {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    letter-spacing: 0.1em !important;
+    
+    /* Subtle gradient matching website colors */
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.6) 0%,
+        rgba(255, 255, 255, 0.9) 50%,
+        rgba(255, 255, 255, 0.6) 100%
+    ) !important;
+    background-size: 200% 100% !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    animation: subtleShine 3s ease-in-out infinite !important;
+    
+    /* Compact pill container */
+    padding: 0.5rem 1.25rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 50px !important;
+    backdrop-filter: blur(10px) !important;
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    
+    /* Smooth transitions */
+    transition: all 0.3s ease !important;
+    cursor: default !important;
+}
+
+.end-credit:hover {
+    transform: translateY(-2px) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Subtle shine animation */
+@keyframes subtleShine {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 767px) {
+    .end-credit {
+        font-size: 0.75rem !important;
+        padding: 0.4rem 1rem !important;
+        letter-spacing: 0.08em !important;
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .end-credit {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    .end-credit:hover {
+        transform: none !important;
+    }
+}
+
+
