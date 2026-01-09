@@ -158,7 +158,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Made by Sachin 🤙**
 
-- GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+- GitHub: [@sachin-saroj](https://github.com/YOUR_USERNAME)
 - Portfolio: [your-website.com](#)
 
 ## 🙏 Acknowledgments
@@ -194,3 +194,4 @@ None currently. If you find any, please [open an issue](https://github.com/YOUR_
 **⭐ If you like this project, please give it a star on GitHub!**
 
 Made with ❤️ by Sachin | © 2025
+
